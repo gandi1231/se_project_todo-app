@@ -1,8 +1,10 @@
 class Todo {
-  constructor(data, selector) {
+  constructor(data, selector, handleCheck, handleDelete) {
     this._data = data;
     this._selector = selector;
     this._templateElement = document.querySelector(this._selector);
+    this._handleCheck = handleCheck;
+    this._handleDelete = handleDelete;
   }
 
   _setDate() {
@@ -29,12 +31,14 @@ class Todo {
   _setDeleteButtonHandler() {
     this._todoDeleteButton.addEventListener("click", () => {
       this._todoElement.remove();
+      this._handleDelete(this._data.completed);
     });
   }
 
   _setCheckboxHandler() {
     this._todoCheckboxElement.addEventListener("change", () => {
       this._data.completed = !this._data.completed;
+      this._handleCheck(this._data.completed);
     });
   }
 
@@ -44,14 +48,12 @@ class Todo {
       .cloneNode(true);
 
     const todoNameElement = this._todoElement.querySelector(".todo__name");
-    this._todoCheckboxElement = this._todoElement.querySelector(
-      ".todo__completed",
-    );
+    this._todoCheckboxElement =
+      this._todoElement.querySelector(".todo__completed");
     this._todoLabelElement = this._todoElement.querySelector(".todo__label");
     this._todoDateElement = this._todoElement.querySelector(".todo__date");
-    this._todoDeleteButton = this._todoElement.querySelector(
-      ".todo__delete-btn",
-    );
+    this._todoDeleteButton =
+      this._todoElement.querySelector(".todo__delete-btn");
 
     todoNameElement.textContent = this._data.name;
 

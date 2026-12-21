@@ -1,4 +1,4 @@
-class FormValidator {
+class _FormValidator {
   constructor(settings, formElement) {
     this._settings = settings;
     this._formElement = formElement;
@@ -67,11 +67,9 @@ class FormValidator {
     this._inputList.forEach((inputElement) => {
       inputElement.value = "";
       this.hideInputError(inputElement);
-      inputElement.classList.remove(this._settings.inputErrorClass);
     });
 
     this.toggleButtonState();
-    this._submitButton.classList.add(this._settings.inactiveButtonClass);
   }
 
   enableValidation() {
@@ -83,4 +81,4 @@ class FormValidator {
   }
 }
 
-export default FormValidator;
+export default _FormValidator;
