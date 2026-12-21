@@ -40,6 +40,7 @@ const addTodoPopup = new PopupWithForm({
       date: inputValues.date,
     };
     renderTodo(todoData);
+    todoCounter.updateTotal(true);
     addTodoPopup.close();
     newTodoValidator.resetValidation();
   },

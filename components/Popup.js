@@ -1,7 +1,6 @@
 class Popup {
   constructor({ popupSelector }) {
     this.popupElement = document.querySelector(popupSelector);
-    this.PopupClosebtn = this.popupElement.querySelector(".popup__close");
   }
 
   handleEscapeClose = (evt) => {
